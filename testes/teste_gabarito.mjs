@@ -26,12 +26,14 @@ for (const [nome, w, h, movel] of [['celular-360', 360, 780, true], ['notebook-1
     await av(`(() => { const s = document.getElementById('${v}'); '${err1 + G.slice(1)}'.split('').forEach((L, i) => s.querySelector('.op[data-q="' + (i + 1) + '"][data-l="' + L + '"]').click()); s.querySelector('.conferir').click(); })()`);
     const pl = await av(`document.querySelector('#${v} .placar').textContent`);
     const nota = ((G.length - 1) * 10 / G.length).toFixed(1).replace('.', ',');
-    ok(`${nome} · ${v} nota e acertos "${pl}"`, pl === `${nota}Você acertou ${G.length - 1} de ${G.length} questões.`);
-    ok(`${nome} · ${v} não revela a letra certa de cada questão`, await av(`!document.querySelector('#${v} .op.ok, #${v} .op.no, .certa, .marcou-errado')`));
+    ok(`${nome} · ${v} nota e acertos "${pl.slice(0, 40)}"`, pl.startsWith(`${nota}Você acertou ${G.length - 1} de ${G.length} questões.`));
+    ok(`${nome} · ${v} acertos em verde (${G.length - 1})`, (await av(`[...document.querySelectorAll('#${v} .op.ok')].map(x => x.dataset.q + x.dataset.l).join(',')`)) === G.split('').map((L, i) => (i + 1) + L).join(','));
+    ok(`${nome} · ${v} questão 1: marcada errada em vermelho e a certa em verde`, await av(`!!document.querySelector('#${v} .op.no[data-q="1"][data-l="${err1}"]') && !!document.querySelector('#${v} .op.ok[data-q="1"][data-l="${G[0]}"]') && document.querySelectorAll('#${v} .op.no').length === 1`));
   }
   ok(`${nome} · sem enunciados nem comentários na página`, await av(`!document.querySelector('.q, .alts, details') && !/Comentário|Base legal|Por que as outras/.test(document.body.textContent)`));
   ok(`${nome} · sem rolagem horizontal`, await av(`document.documentElement.scrollWidth <= innerWidth + 1`));
   ok(`${nome} · botões de resposta com 44 px`, await av(`[...document.querySelectorAll('#v2 .op')].every(b => b.getBoundingClientRect().height >= 40)`));
+  await av(`document.querySelector('.versao:not([hidden])').scrollIntoView()`); await espera(200);
   const r = await cdp('Page.captureScreenshot', { format: 'png' }); writeFileSync(join(PR, `${nome}.png`), Buffer.from(r.result.data, 'base64'));
   ok(`${nome} · nenhum erro de script`, erros.length === 0, erros.join(' | '));
   ws.close(); nav.kill();
