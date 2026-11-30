@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avaliação II Unidade · Crimes em Espécie II · confira sua nota</title>
+<style>
+:root{--fundo:#f6f4ef;--cartao:#fff;--texto:#1d232a;--suave:#5b6570;--linha:#d9d4c8;--acento:#7a1f2b;--certo:#1b7a3d;--erro:#b3261e}
+@media (prefers-color-scheme:dark){:root{--fundo:#14171b;--cartao:#1d2227;--texto:#e9ecef;--suave:#a8b0b8;--linha:#343b42;--acento:#e08a95;--certo:#2e9d57;--erro:#d4453a}}
+*{box-sizing:border-box} body{margin:0;background:var(--fundo);color:var(--texto);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px} header{padding:22px 16px 6px;text-align:center}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(26px,5vw,36px);margin:0;color:var(--acento)}
+header p{margin:6px 0 0;color:var(--suave)} p{text-align:justify}
+.escolha{display:grid;gap:12px;margin:16px 0}
+.ver{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px;border:2px solid var(--linha);border-radius:14px;background:var(--cartao);color:var(--texto);font:inherit;cursor:pointer;min-height:44px}
+.ver b{font-size:20px;color:var(--acento)} .ver span{color:var(--suave);font-size:15px} .ver.ativa{border-color:var(--acento)}
+.cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:16px 18px;margin:14px 0}
+h2{margin:0 0 4px;font-size:20px} .dica{margin:0 0 12px;color:var(--suave)}
+.grade{display:grid;gap:8px} .linha{display:flex;gap:6px;align-items:center;flex-wrap:wrap} .num{width:34px;font-weight:700}
+.op{width:44px;height:44px;border-radius:10px;border:1px solid var(--linha);background:var(--fundo);color:var(--texto);font-family:inherit;font-weight:600;font-size:17px;cursor:pointer}
+.op.sel{background:var(--acento);color:#fff;border-color:var(--acento)}
+.op.ok{background:var(--certo);color:#fff;border-color:var(--certo)} .op.no{background:var(--erro);color:#fff;border-color:var(--erro)}
+.legenda{color:var(--suave);font-size:15px;margin-top:6px} .legenda b.v{color:var(--certo)} .legenda b.r{color:var(--erro)}
+.conferir{margin-top:14px;min-height:44px;padding:10px 22px;border:0;border-radius:10px;background:var(--acento);color:#fff;font-family:inherit;font-weight:600;font-size:17px;cursor:pointer}
+.placar{margin-top:14px;text-align:center} .placar .nota{font-size:44px;font-weight:800;color:var(--acento);line-height:1.1}
+.placar .acertos{font-size:19px;font-weight:700} .placar .aviso{color:var(--suave);font-size:15px}
+footer{text-align:center;color:var(--suave);font-size:14px;padding:16px 16px 40px}
+</style></head><body>
+<header><h1>Avaliação II Unidade · Crimes em Espécie II</h1><p>Confira sua nota · 4º período, Noturno A · 2026.2 · Prof. Pietro Medeiros</p></header>
+<main>
+<p><b>Qual é a sua versão?</b> As duas versões têm as mesmas questões, em ordem diferente. Veja de quem fala a <b>questão 1</b> da sua prova:</p>
+<div class="escolha"><button type="button" class="ver" data-v="v1"><b>Versão 1</b><span>Questão 1 fala de Rafael, Sabrina, Túlio e Úrsula (Lei Maria da Penha)</span></button><button type="button" class="ver" data-v="v2"><b>Versão 2</b><span>Questão 1 fala de Tânia, Celso e Danilo (peculato)</span></button></div>
+<section class="cartao versao" id="v1" hidden><h2>Versão 1 · suas respostas</h2><p class="dica">Toque na letra que você marcou em cada questão e depois em <b>Ver minha nota</b>.</p><div class="grade"><div class="linha"><span class="num">01</span><button type="button" class="op" data-q="1" data-l="A" aria-label="Questão 1, letra A">A</button><button type="button" class="op" data-q="1" data-l="B" aria-label="Questão 1, letra B">B</button><button type="button" class="op" data-q="1" data-l="C" aria-label="Questão 1, letra C">C</button><button type="button" class="op" data-q="1" data-l="D" aria-label="Questão 1, letra D">D</button><button type="button" class="op" data-q="1" data-l="E" aria-label="Questão 1, letra E">E</button></div><div class="linha"><span class="num">02</span><button type="button" class="op" data-q="2" data-l="A" aria-label="Questão 2, letra A">A</button><button type="button" class="op" data-q="2" data-l="B" aria-label="Questão 2, letra B">B</button><button type="button" class="op" data-q="2" data-l="C" aria-label="Questão 2, letra C">C</button><button type="button" class="op" data-q="2" data-l="D" aria-label="Questão 2, letra D">D</button><button type="button" class="op" data-q="2" data-l="E" aria-label="Questão 2, letra E">E</button></div><div class="linha"><span class="num">03</span><button type="button" class="op" data-q="3" data-l="A" aria-label="Questão 3, letra A">A</button><button type="button" class="op" data-q="3" data-l="B" aria-label="Questão 3, letra B">B</button><button type="button" class="op" data-q="3" data-l="C" aria-label="Questão 3, letra C">C</button><button type="button" class="op" data-q="3" data-l="D" aria-label="Questão 3, letra D">D</button><button type="button" class="op" data-q="3" data-l="E" aria-label="Questão 3, letra E">E</button></div><div class="linha"><span class="num">04</span><button type="button" class="op" data-q="4" data-l="A" aria-label="Questão 4, letra A">A</button><button type="button" class="op" data-q="4" data-l="B" aria-label="Questão 4, letra B">B</button><button type="button" class="op" data-q="4" data-l="C" aria-label="Questão 4, letra C">C</button><button type="button" class="op" data-q="4" data-l="D" aria-label="Questão 4, letra D">D</button><button type="button" class="op" data-q="4" data-l="E" aria-label="Questão 4, letra E">E</button></div><div class="linha"><span class="num">05</span><button type="button" class="op" data-q="5" data-l="A" aria-label="Questão 5, letra A">A</button><button type="button" class="op" data-q="5" data-l="B" aria-label="Questão 5, letra B">B</button><button type="button" class="op" data-q="5" data-l="C" aria-label="Questão 5, letra C">C</button><button type="button" class="op" data-q="5" data-l="D" aria-label="Questão 5, letra D">D</button><button type="button" class="op" data-q="5" data-l="E" aria-label="Questão 5, letra E">E</button></div></div><button type="button" class="conferir">Ver minha nota</button><div class="placar" aria-live="polite"></div></section><section class="cartao versao" id="v2" hidden><h2>Versão 2 · suas respostas</h2><p class="dica">Toque na letra que você marcou em cada questão e depois em <b>Ver minha nota</b>.</p><div class="grade"><div class="linha"><span class="num">01</span><button type="button" class="op" data-q="1" data-l="A" aria-label="Questão 1, letra A">A</button><button type="button" class="op" data-q="1" data-l="B" aria-label="Questão 1, letra B">B</button><button type="button" class="op" data-q="1" data-l="C" aria-label="Questão 1, letra C">C</button><button type="button" class="op" data-q="1" data-l="D" aria-label="Questão 1, letra D">D</button><button type="button" class="op" data-q="1" data-l="E" aria-label="Questão 1, letra E">E</button></div><div class="linha"><span class="num">02</span><button type="button" class="op" data-q="2" data-l="A" aria-label="Questão 2, letra A">A</button><button type="button" class="op" data-q="2" data-l="B" aria-label="Questão 2, letra B">B</button><button type="button" class="op" data-q="2" data-l="C" aria-label="Questão 2, letra C">C</button><button type="button" class="op" data-q="2" data-l="D" aria-label="Questão 2, letra D">D</button><button type="button" class="op" data-q="2" data-l="E" aria-label="Questão 2, letra E">E</button></div><div class="linha"><span class="num">03</span><button type="button" class="op" data-q="3" data-l="A" aria-label="Questão 3, letra A">A</button><button type="button" class="op" data-q="3" data-l="B" aria-label="Questão 3, letra B">B</button><button type="button" class="op" data-q="3" data-l="C" aria-label="Questão 3, letra C">C</button><button type="button" class="op" data-q="3" data-l="D" aria-label="Questão 3, letra D">D</button><button type="button" class="op" data-q="3" data-l="E" aria-label="Questão 3, letra E">E</button></div><div class="linha"><span class="num">04</span><button type="button" class="op" data-q="4" data-l="A" aria-label="Questão 4, letra A">A</button><button type="button" class="op" data-q="4" data-l="B" aria-label="Questão 4, letra B">B</button><button type="button" class="op" data-q="4" data-l="C" aria-label="Questão 4, letra C">C</button><button type="button" class="op" data-q="4" data-l="D" aria-label="Questão 4, letra D">D</button><button type="button" class="op" data-q="4" data-l="E" aria-label="Questão 4, letra E">E</button></div><div class="linha"><span class="num">05</span><button type="button" class="op" data-q="5" data-l="A" aria-label="Questão 5, letra A">A</button><button type="button" class="op" data-q="5" data-l="B" aria-label="Questão 5, letra B">B</button><button type="button" class="op" data-q="5" data-l="C" aria-label="Questão 5, letra C">C</button><button type="button" class="op" data-q="5" data-l="D" aria-label="Questão 5, letra D">D</button><button type="button" class="op" data-q="5" data-l="E" aria-label="Questão 5, letra E">E</button></div></div><button type="button" class="conferir">Ver minha nota</button><div class="placar" aria-live="polite"></div></section>
+</main>
+<footer>A nota mostrada aqui é uma prévia; vale a correção oficial do professor.</footer>
+<script>
+var GAB = {"v1": "CAEBD", "v2": "BEDCA"}, marc = {};
+function abrir(v) {
+  marc = {};
+  document.querySelectorAll('.versao').forEach(function (s) { s.hidden = s.id !== v; s.querySelector('.placar').innerHTML = ''; s.querySelectorAll('.op').forEach(function (x) { x.classList.remove('sel', 'ok', 'no'); }); });
+  document.querySelectorAll('.ver').forEach(function (b) { b.classList.toggle('ativa', b.dataset.v === v); });
+  try { localStorage.setItem('gabarito-crimes2-noturno-a_versao', v); } catch (e) {}
+}
+document.querySelectorAll('.ver').forEach(function (b) { b.addEventListener('click', function () { abrir(b.dataset.v); }); });
+document.querySelectorAll('.op').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var s = b.closest('.versao'), q = b.dataset.q; marc[q] = b.dataset.l;
+    s.querySelectorAll('.op[data-q="' + q + '"]').forEach(function (x) { x.classList.remove('ok', 'no'); x.classList.toggle('sel', x === b); });
+  });
+});
+document.querySelectorAll('.conferir').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var s = b.closest('.versao'), g = GAB[s.id], n = g.length, ac = 0, br = 0;
+    for (var i = 1; i <= n; i++) {
+      if (!marc[i]) br++; else if (marc[i] === g[i - 1]) ac++;
+      s.querySelectorAll('.op[data-q="' + i + '"]').forEach(function (x) { x.classList.remove('sel', 'ok', 'no'); if (x.dataset.l === g[i - 1]) x.classList.add('ok'); else if (x.dataset.l === marc[i]) x.classList.add('no'); });
+    }
+    var nota = (ac * 10 / n).toFixed(1).replace('.', ',');
+    s.querySelector('.placar').innerHTML = '<div class="nota">' + nota + '</div><div class="acertos">Você acertou ' + ac + ' de ' + n + ' questões.</div>'
+      + '<div class="legenda"><b class="v">Verde</b>: a letra certa · <b class="r">vermelho</b>: a letra que você marcou e errou.</div>'
+      + (br ? '<div class="aviso">' + br + (br > 1 ? ' questões ficaram' : ' questão ficou') + ' sem resposta marcada aqui.</div>' : '');
+  });
+});
+(function () { var v = null; try { v = localStorage.getItem('gabarito-crimes2-noturno-a_versao'); } catch (e) {} if (v && GAB[v]) abrir(v); })();
+</script>
+</body></html>
