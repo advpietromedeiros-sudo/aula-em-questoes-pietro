@@ -1,4 +1,4 @@
-// Prova da página de gabarito comentado (Chrome headless, 360 e 1366 px): escolha de versão, conferência e placar.
+// Prova da página de conferência da nota (Chrome headless, 360 e 1366 px): escolha de versão, conferência e placar.
 // Uso: node testes/teste_gabarito.mjs gabaritos/<nome>.html <gabV1> <gabV2> [pasta-prints]
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'; import { join, resolve } from 'node:path';
 import { spawn } from 'node:child_process'; import { tmpdir } from 'node:os'; import { pathToFileURL } from 'node:url';
@@ -21,14 +21,15 @@ for (const [nome, w, h, movel] of [['celular-360', 360, 780, true], ['notebook-1
   for (const [v, G] of [['v1', G1], ['v2', G2]]) {
     await av(`document.querySelector('.ver[data-v="${v}"]').click()`); await espera(100);
     ok(`${nome} · ${v} abre sozinha`, await av(`!document.getElementById('${v}').hidden && document.querySelectorAll('.versao:not([hidden])').length === 1`));
-    ok(`${nome} · ${v} gabarito destacado = ${G}`, (await av(`[...document.querySelectorAll('#${v} .alts')].map(o => o.querySelector('li.certa').dataset.l).join('')`)) === G);
-    // marca tudo certo menos a questão 1 (marca uma errada)
+    // marca tudo certo menos a questão 1 (marca uma errada) e deixa a última sem marcar na segunda rodada
     const err1 = 'ABCDE'.replace(G[0], '')[0];
     await av(`(() => { const s = document.getElementById('${v}'); '${err1 + G.slice(1)}'.split('').forEach((L, i) => s.querySelector('.op[data-q="' + (i + 1) + '"][data-l="' + L + '"]').click()); s.querySelector('.conferir').click(); })()`);
     const pl = await av(`document.querySelector('#${v} .placar').textContent`);
-    ok(`${nome} · ${v} placar "${pl}"`, pl === `Você acertou ${G.length - 1} de ${G.length} (${((G.length - 1) * 10 / G.length).toFixed(1).replace('.', ',')} de 10,0).`);
-    ok(`${nome} · ${v} questão 1 mostra a errada em vermelho`, await av(`!!document.querySelector('#${v} .alts[data-q="1"] li.marcou-errado[data-l="${err1}"]')`));
+    const nota = ((G.length - 1) * 10 / G.length).toFixed(1).replace('.', ',');
+    ok(`${nome} · ${v} nota e acertos "${pl}"`, pl === `${nota}Você acertou ${G.length - 1} de ${G.length} questões.`);
+    ok(`${nome} · ${v} não revela a letra certa de cada questão`, await av(`!document.querySelector('#${v} .op.ok, #${v} .op.no, .certa, .marcou-errado')`));
   }
+  ok(`${nome} · sem enunciados nem comentários na página`, await av(`!document.querySelector('.q, .alts, details') && !/Comentário|Base legal|Por que as outras/.test(document.body.textContent)`));
   ok(`${nome} · sem rolagem horizontal`, await av(`document.documentElement.scrollWidth <= innerWidth + 1`));
   ok(`${nome} · botões de resposta com 44 px`, await av(`[...document.querySelectorAll('#v2 .op')].every(b => b.getBoundingClientRect().height >= 40)`));
   const r = await cdp('Page.captureScreenshot', { format: 'png' }); writeFileSync(join(PR, `${nome}.png`), Buffer.from(r.result.data, 'base64'));
