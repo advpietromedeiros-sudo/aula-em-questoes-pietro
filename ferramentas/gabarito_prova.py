@@ -29,13 +29,24 @@ def rot(v, i):
 
 
 def grade(v):
-    linhas = "".join(
-        f'<div class="linha"><span class="num">{rot(v, i)}</span>'
-        + "".join(f'<button type="button" class="op" data-q="{i}" data-l="{L}" aria-label="Questão {i}, letra {L}">{L}</button>' for L in "ABCDE")
-        + "</div>" for i in range(1, len(v["gabarito"]) + 1))
+    n = len(v["gabarito"])
+    def linhas(de, ate):
+        return "".join(
+            f'<div class="linha"><span class="num">{rot(v, i)}</span>'
+            + "".join(f'<button type="button" class="op" data-q="{i}" data-l="{L}" aria-label="Questão {rot(v, i)}, letra {L}">{L}</button>' for L in "ABCDE")
+            + "</div>" for i in range(de, ate + 1))
+    # 07/12/2026, 19h28 (pedido do titular): as extras contam e aparecem SEPARADAS, em bloco e placar próprios.
+    if EXTRAS:
+        np = n - EXTRAS
+        corpo = (f'<h3>Questões principais (01 a {np:02d})</h3><div class="grade">{linhas(1, np)}</div>'
+                 f'<div class="bloco-extra"><h3>Questões extras (E1 a E{EXTRAS})</h3>'
+                 '<p class="dica">Contam à parte: não entram na nota das principais.</p>'
+                 f'<div class="grade">{linhas(np + 1, n)}</div></div>')
+    else:
+        corpo = f'<div class="grade">{linhas(1, n)}</div>'
     return (f'<section class="cartao versao" id="{v["id"]}" hidden><h2>{e(v["nome"])} · suas respostas</h2>'
             '<p class="dica">Toque na letra que você marcou em cada questão e depois em <b>Ver minha nota</b>.</p>'
-            f'<div class="grade">{linhas}</div><button type="button" class="conferir">Ver minha nota</button>'
+            f'{corpo}<button type="button" class="conferir">Ver minha nota</button>'
             '<div class="placar" aria-live="polite"></div></section>')
 
 
@@ -62,6 +73,9 @@ h2{{margin:0 0 4px;font-size:20px}} .dica{{margin:0 0 12px;color:var(--suave)}}
 .conferir{{margin-top:14px;min-height:44px;padding:10px 22px;border:0;border-radius:10px;background:var(--acento);color:#fff;font-family:inherit;font-weight:600;font-size:17px;cursor:pointer}}
 .placar{{margin-top:14px;text-align:center}} .placar .nota{{font-size:44px;font-weight:800;color:var(--acento);line-height:1.1}}
 .placar .acertos{{font-size:19px;font-weight:700}} .placar .aviso{{color:var(--suave);font-size:15px}}
+h3{{margin:12px 0 8px;font-size:17px;color:var(--acento)}} .bloco-extra{{margin-top:16px;padding-top:12px;border-top:2px dashed var(--linha)}}
+.placar .rotulo{{color:var(--suave);font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}}
+.placar-extra{{margin-top:16px;padding-top:12px;border-top:2px dashed var(--linha)}} .placar-extra .nota{{font-size:34px}}
 footer{{text-align:center;color:var(--suave);font-size:14px;padding:16px 16px 40px}}
 </style></head><body>
 <header><h1>{e(D["titulo"])}</h1><p>{e(D["subtitulo"])} · Prof. Pietro Medeiros</p></header>
@@ -96,8 +110,9 @@ document.querySelectorAll('.conferir').forEach(function (b) {{
     var np = n - EXTRAS, acp = 0, acx = 0;
     for (var k = 1; k <= n; k++) {{ if (marc[k] && marc[k] === g[k - 1]) {{ if (k <= np) acp++; else acx++; }} }}
     var nota = (acp * 10 / np).toFixed(1).replace('.', ',');
-    s.querySelector('.placar').innerHTML = '<div class="nota">' + nota + '</div><div class="acertos">Você acertou ' + acp + ' de ' + np + ' questões.</div>'
-      + (EXTRAS ? '<div class="acertos">Questões extras: acertou ' + acx + ' de ' + EXTRAS + '.</div>' : '')
+    s.querySelector('.placar').innerHTML = (EXTRAS ? '<div class="rotulo">Questões principais</div>' : '')
+      + '<div class="nota">' + nota + '</div><div class="acertos">Você acertou ' + acp + ' de ' + np + ' questões.</div>'
+      + (EXTRAS ? '<div class="placar-extra"><div class="rotulo">Questões extras (contam separado)</div><div class="nota">' + acx + ' de ' + EXTRAS + '</div><div class="acertos">Você acertou ' + acx + (acx === 1 ? ' questão extra' : ' questões extras') + '.</div></div>' : '')
       + '<div class="legenda"><b class="v">Verde</b>: a letra certa · <b class="r">vermelho</b>: a letra que você marcou e errou.</div>'
       + (br ? '<div class="aviso">' + br + (br > 1 ? ' questões ficaram' : ' questão ficou') + ' sem resposta marcada aqui.</div>' : '');
   }});
