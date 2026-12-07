@@ -17,12 +17,20 @@ for v in D["versoes"]:
     assert v["gabarito"] and set(v["gabarito"]) <= set("ABCDE"), v
 
 gabs = {v["id"]: v["gabarito"] for v in D["versoes"]}
+# 02/12/2026 (Adm. II, DIR5N): "extras" = quantas questões do FIM do gabarito são extras; a nota (0 a 10) vem só das
+# principais, e as extras aparecem à parte, rotuladas E1, E2... Sem o campo, nada muda nas páginas antigas.
+EXTRAS = int(D.get("extras", 0))
 escolha = "".join(f'<button type="button" class="ver" data-v="{v["id"]}"><b>{e(v["nome"])}</b><span>{e(v["pista"])}</span></button>' for v in D["versoes"])
+
+
+def rot(v, i):
+    n = len(v["gabarito"]) - EXTRAS
+    return f"{i:02d}" if i <= n else f"E{i - n}"
 
 
 def grade(v):
     linhas = "".join(
-        f'<div class="linha"><span class="num">{i:02d}</span>'
+        f'<div class="linha"><span class="num">{rot(v, i)}</span>'
         + "".join(f'<button type="button" class="op" data-q="{i}" data-l="{L}" aria-label="Questão {i}, letra {L}">{L}</button>' for L in "ABCDE")
         + "</div>" for i in range(1, len(v["gabarito"]) + 1))
     return (f'<section class="cartao versao" id="{v["id"]}" hidden><h2>{e(v["nome"])} · suas respostas</h2>'
@@ -64,7 +72,7 @@ footer{{text-align:center;color:var(--suave);font-size:14px;padding:16px 16px 40
 </main>
 <footer>A nota mostrada aqui é uma prévia; vale a correção oficial do professor.</footer>
 <script>
-var GAB = {json.dumps(gabs)}, marc = {{}};
+var EXTRAS = {EXTRAS}, GAB = {json.dumps(gabs)}, marc = {{}};
 function abrir(v) {{
   marc = {{}};
   document.querySelectorAll('.versao').forEach(function (s) {{ s.hidden = s.id !== v; s.querySelector('.placar').innerHTML = ''; s.querySelectorAll('.op').forEach(function (x) {{ x.classList.remove('sel', 'ok', 'no'); }}); }});
@@ -85,8 +93,11 @@ document.querySelectorAll('.conferir').forEach(function (b) {{
       if (!marc[i]) br++; else if (marc[i] === g[i - 1]) ac++;
       s.querySelectorAll('.op[data-q="' + i + '"]').forEach(function (x) {{ x.classList.remove('sel', 'ok', 'no'); if (x.dataset.l === g[i - 1]) x.classList.add('ok'); else if (x.dataset.l === marc[i]) x.classList.add('no'); }});
     }}
-    var nota = (ac * 10 / n).toFixed(1).replace('.', ',');
-    s.querySelector('.placar').innerHTML = '<div class="nota">' + nota + '</div><div class="acertos">Você acertou ' + ac + ' de ' + n + ' questões.</div>'
+    var np = n - EXTRAS, acp = 0, acx = 0;
+    for (var k = 1; k <= n; k++) {{ if (marc[k] && marc[k] === g[k - 1]) {{ if (k <= np) acp++; else acx++; }} }}
+    var nota = (acp * 10 / np).toFixed(1).replace('.', ',');
+    s.querySelector('.placar').innerHTML = '<div class="nota">' + nota + '</div><div class="acertos">Você acertou ' + acp + ' de ' + np + ' questões.</div>'
+      + (EXTRAS ? '<div class="acertos">Questões extras: acertou ' + acx + ' de ' + EXTRAS + '.</div>' : '')
       + '<div class="legenda"><b class="v">Verde</b>: a letra certa · <b class="r">vermelho</b>: a letra que você marcou e errou.</div>'
       + (br ? '<div class="aviso">' + br + (br > 1 ? ' questões ficaram' : ' questão ficou') + ' sem resposta marcada aqui.</div>' : '');
   }});

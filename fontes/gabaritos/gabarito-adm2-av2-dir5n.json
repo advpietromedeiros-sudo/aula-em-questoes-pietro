@@ -1,0 +1,19 @@
+{
+ "titulo": "Avaliação II Unidade · Direito Administrativo II",
+ "subtitulo": "Confira sua nota · Turma DIR5N · 2026.2",
+ "extras": 2,
+ "versoes": [
+  {
+   "id": "m1",
+   "nome": "Modelo 1",
+   "pista": "Questão 1 fala de Gustavo e Priscila (ambulância do Município de Vale Azul)",
+   "gabarito": "BDAECBA"
+  },
+  {
+   "id": "m2",
+   "nome": "Modelo 2",
+   "pista": "Questão 1 fala da Viação Horizonte e do ciclista Caio (Lagoa Nova)",
+   "gabarito": "DECABDC"
+  }
+ ]
+}
